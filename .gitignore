@@ -1,0 +1,8 @@
+.direnv
+.envrc
+
+# Cargo output
+target
+
+# ESP staging directory
+esp
