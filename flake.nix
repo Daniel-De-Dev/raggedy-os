@@ -33,8 +33,8 @@
           pkgs = import nixpkgs { inherit system; };
           fenixLib = fenix.packages.${system};
           rustToolchain = fenixLib.combine [
-            fenixLib.default.toolchain
-            fenixLib.targets.x86_64-unknown-uefi.latest.rust-std
+            fenixLib.latest.rust-src
+            fenixLib.latest.toolchain
           ];
         in
         {
@@ -86,7 +86,13 @@
             };
 
             # Rust
-            rustfmt.enable = true;
+            rustfmt = {
+              enable = true;
+              package = fenix.packages.${system}.latest.rustfmt;
+            };
+
+            # Spelling
+            typos.enable = true;
           };
         }).config.build.wrapper
       );
