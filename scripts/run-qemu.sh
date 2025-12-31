@@ -12,4 +12,6 @@ cp target/x86_64-unknown-uefi/debug/bootloader.efi esp/EFI/BOOT/BOOTX64.EFI
 qemu-system-x86_64 \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_VARS" \
-  -drive format=raw,file=fat:rw:esp
+  -drive format=raw,file=fat:rw:esp \
+  -serial stdio \
+  -debugcon file:debug.log
